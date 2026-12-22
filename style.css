@@ -1,0 +1,127 @@
+/* LinuxEase shared stylesheet. Palette: report section 6.3 */
+:root {
+  --navy: #1F4E79;
+  --slate: #1E293B;
+  --emerald: #10B981;
+  --offwhite: #F8FAFC;
+  --white: #FFFFFF;
+  --line: #CBD5E1;
+  --error: #B91C1C; /* only for wrong answers and form errors */
+  --sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --mono: "Fira Code", Consolas, "Courier New", monospace;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  line-height: 1.6;
+  background: var(--offwhite);
+  color: var(--slate);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--navy); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
+h2 { font-size: 1.5rem; margin-bottom: .75rem; }
+a { color: var(--navy); }
+code, pre { font-family: var(--mono); }
+ul, ol { padding-left: 1.25rem; }
+:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+main { flex: 1; padding-block: 2rem 3rem; }
+section + section { margin-top: 3rem; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--white); padding: .5rem 1rem; }
+
+/* Header and navigation */
+.site-header { background: var(--navy); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 64px; }
+.logo { color: var(--white); font: 700 1.25rem var(--mono); text-decoration: none; }
+.logo span { color: var(--emerald); }
+.nav-links { display: flex; gap: .25rem; list-style: none; padding: 0; }
+.nav-links a { display: block; padding: .5rem .8rem; color: var(--white); text-decoration: none; border-bottom: 3px solid transparent; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { border-color: var(--emerald); }
+.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .6rem; }
+.nav-toggle span { display: block; width: 24px; height: 3px; margin: 5px 0; background: var(--white); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+.hero p { margin-block: 1rem 1.5rem; max-width: 55ch; }
+.terminal { background: var(--slate); color: var(--offwhite); border-radius: 10px; padding: 1.25rem; overflow-x: auto; font-size: .9rem; }
+.terminal .prompt { color: var(--emerald); }
+
+/* Buttons */
+.btn { display: inline-block; background: var(--emerald); color: var(--slate); font: 700 1rem var(--sans); padding: .7rem 1.4rem; border: 2px solid var(--emerald); border-radius: 6px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+.card:hover { border-top-color: var(--emerald); }
+.card a { margin-top: auto; font-weight: 700; }
+
+/* Forms, search and filter */
+input[type="text"], input[type="email"], input[type="search"], select, textarea {
+  width: 100%; padding: .65rem .75rem; font: inherit; color: var(--slate);
+  background: var(--white); border: 1px solid var(--line); border-radius: 6px;
+}
+label { font-weight: 600; }
+.toolbar { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-block: 1rem; }
+.field { margin-bottom: 1rem; }
+.error { color: var(--error); font-size: .9rem; min-height: 1.4em; }
+.invalid { border-color: var(--error) !important; }
+.success { border-left: 4px solid var(--emerald); background: var(--white); padding: 1rem; }
+
+/* Command table */
+.data-table { width: 100%; border-collapse: collapse; background: var(--white); }
+.data-table th { background: var(--navy); color: var(--white); text-align: left; }
+.data-table th, .data-table td { padding: .7rem; border: 1px solid var(--line); vertical-align: top; }
+.data-table code { overflow-wrap: anywhere; }
+
+/* Chmod calculator */
+.perm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.perm-grid fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: var(--white); }
+.perm-grid legend { font-weight: 700; color: var(--navy); }
+.perm-grid label { display: block; padding-block: .3rem; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--emerald); width: 1.1rem; height: 1.1rem; margin-right: .4rem; vertical-align: middle; }
+.output { margin-top: 1.5rem; }
+.output output { display: block; font: 700 1.5rem var(--mono); margin-bottom: .75rem; }
+
+/* Quiz */
+.question { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: var(--white); }
+.question legend { font-weight: 700; padding-inline: .25rem; }
+.question label { display: block; font-weight: 400; padding: .35rem .5rem; border: 2px solid transparent; border-radius: 6px; }
+.question label.correct { border-color: var(--emerald); }
+.question label.wrong { border-color: var(--error); }
+
+/* Footer */
+.site-footer { background: var(--slate); color: var(--offwhite); padding-block: 1.5rem; }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.site-footer a { color: var(--offwhite); margin-right: 1rem; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .cards, .toolbar, .perm-grid { grid-template-columns: 1fr; }
+  .nav-links { flex-direction: column; width: 100%; padding-bottom: .75rem; }
+  .js .nav-toggle { display: block; }
+  .js .nav-links { display: none; }
+  .js .nav-links.open { display: flex; }
+
+  /* Table rows become stacked blocks: no sideways scrolling */
+  .data-table thead { position: absolute; left: -999px; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; }
+  .data-table tr { margin-bottom: 1rem; }
+  .data-table tr[hidden] { display: none; }
+  .data-table td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+
+/* Keep hidden elements hidden, even styled buttons */
+[hidden] { display: none !important; }

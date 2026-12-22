@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LinuxEase: a beginner-friendly Linux command reference, chmod calculator and quiz.">
+  <title>LinuxEase | Linux commands and permissions for beginners</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">Linux<span>Ease</span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="chmod.html">Chmod</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Welcome to LinuxEase</h1>
+        <p>Look up Linux commands, work out file permissions and test what you know. It is free and needs no account.</p>
+        <a class="btn" href="commands.html">Get started</a>
+      </div>
+      <pre class="terminal" aria-label="Example terminal session"><code><span class="prompt">$</span> chmod 755 backup.sh
+<span class="prompt">$</span> ls -l backup.sh
+-rwxr-xr-x 1 student student 512 backup.sh</code></pre>
+    </section>
+
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title">Choose a tool</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Command reference</h3>
+          <p>Search essential commands by keyword or category, each with syntax and an example.</p>
+          <a href="commands.html">Browse commands</a>
+        </article>
+        <article class="card">
+          <h3>Chmod calculator</h3>
+          <p>Tick read, write and execute boxes to get the octal value, symbolic string and command.</p>
+          <a href="chmod.html">Calculate permissions</a>
+        </article>
+        <article class="card">
+          <h3>Linux quiz</h3>
+          <p>Answer 10 multiple-choice questions and see your score with feedback.</p>
+          <a href="quiz.html">Take the quiz</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">Built for your first weeks in the terminal</h2>
+      <p>Manual pages can be dense when you are starting out. LinuxEase keeps the essentials short for Computer Science students and junior system administrators.</p>
+      <ol>
+        <li>Find the command you need.</li>
+        <li>Check permissions before you apply them.</li>
+        <li>Quiz yourself to see what has stuck.</li>
+      </ol>
+      <p>Missing a command? <a href="contact.html">Request it here</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy;samwelkondoedutechtz. All rights reserved. 2026 LinuxEase.</p>
+      <nav aria-label="Quick links">
+        <a href="commands.html">Commands</a><a href="chmod.html">Chmod</a><a href="quiz.html">Quiz</a><a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

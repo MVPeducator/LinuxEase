@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and filter essential Linux commands with syntax and examples.">
+  <title>Linux command reference | LinuxEase</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">Linux<span>Ease</span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="commands.html" aria-current="page">Commands</a></li>
+        <li><a href="chmod.html">Chmod</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Command reference</h1>
+    <p>Search by keyword or choose a category.</p>
+    <div class="toolbar">
+      <div><label for="search">Search commands</label>
+        <input type="search" id="search" placeholder="e.g. grep, chmod, directory"></div>
+      <div><label for="category">Category</label>
+        <select id="category"><option value="all">All categories</option><option value="file">File System</option><option value="perm">Permissions</option><option value="net">Networking</option><option value="proc">Process Management</option></select></div>
+    </div>
+    <p id="result-count" aria-live="polite"></p>
+    <table class="data-table">
+      <thead><tr><th scope="col">Command</th><th scope="col">Syntax</th><th scope="col">Description</th><th scope="col">Example</th></tr></thead>
+      <tbody id="command-rows">
+          <tr data-category="file"><td data-label="Command"><code>pwd</code></td><td data-label="Syntax"><code>pwd</code></td><td data-label="Description">Show the current directory</td><td data-label="Example"><code>pwd</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>ls</code></td><td data-label="Syntax"><code>ls [options] [dir]</code></td><td data-label="Description">List directory contents</td><td data-label="Example"><code>ls -la /home</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>cd</code></td><td data-label="Syntax"><code>cd [dir]</code></td><td data-label="Description">Change directory</td><td data-label="Example"><code>cd /var/log</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>mkdir</code></td><td data-label="Syntax"><code>mkdir [options] dir</code></td><td data-label="Description">Create a directory</td><td data-label="Example"><code>mkdir -p labs/week1</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>cp</code></td><td data-label="Syntax"><code>cp source dest</code></td><td data-label="Description">Copy files or directories</td><td data-label="Example"><code>cp -r docs backup</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>mv</code></td><td data-label="Syntax"><code>mv source dest</code></td><td data-label="Description">Move or rename</td><td data-label="Example"><code>mv old.txt new.txt</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>rm</code></td><td data-label="Syntax"><code>rm [options] file</code></td><td data-label="Description">Delete files permanently</td><td data-label="Example"><code>rm -i notes.txt</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>cat</code></td><td data-label="Syntax"><code>cat file</code></td><td data-label="Description">Print a file's contents</td><td data-label="Example"><code>cat /etc/os-release</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>grep</code></td><td data-label="Syntax"><code>grep [options] pattern file</code></td><td data-label="Description">Search for text in files</td><td data-label="Example"><code>grep -i error app.log</code></td></tr>
+          <tr data-category="file"><td data-label="Command"><code>find</code></td><td data-label="Syntax"><code>find path [tests]</code></td><td data-label="Description">Locate files by name, type or age</td><td data-label="Example"><code>find . -name "*.txt"</code></td></tr>
+          <tr data-category="perm"><td data-label="Command"><code>chmod</code></td><td data-label="Syntax"><code>chmod mode file</code></td><td data-label="Description">Change file permissions</td><td data-label="Example"><code>chmod 644 report.txt</code></td></tr>
+          <tr data-category="perm"><td data-label="Command"><code>chown</code></td><td data-label="Syntax"><code>sudo chown user:group file</code></td><td data-label="Description">Change a file's owner and group</td><td data-label="Example"><code>sudo chown amina:staff data.csv</code></td></tr>
+          <tr data-category="perm"><td data-label="Command"><code>sudo</code></td><td data-label="Syntax"><code>sudo command</code></td><td data-label="Description">Run a command as administrator</td><td data-label="Example"><code>sudo apt update</code></td></tr>
+          <tr data-category="perm"><td data-label="Command"><code>umask</code></td><td data-label="Syntax"><code>umask [mode]</code></td><td data-label="Description">Set default permissions for new files</td><td data-label="Example"><code>umask 022</code></td></tr>
+          <tr data-category="net"><td data-label="Command"><code>ping</code></td><td data-label="Syntax"><code>ping [options] host</code></td><td data-label="Description">Test if a host is reachable</td><td data-label="Example"><code>ping -c 4 example.com</code></td></tr>
+          <tr data-category="net"><td data-label="Command"><code>ip</code></td><td data-label="Syntax"><code>ip [object] command</code></td><td data-label="Description">View network addresses and routes</td><td data-label="Example"><code>ip addr show</code></td></tr>
+          <tr data-category="net"><td data-label="Command"><code>ssh</code></td><td data-label="Syntax"><code>ssh user@host</code></td><td data-label="Description">Log in to a remote machine securely</td><td data-label="Example"><code>ssh student@192.168.1.10</code></td></tr>
+          <tr data-category="net"><td data-label="Command"><code>curl</code></td><td data-label="Syntax"><code>curl [options] url</code></td><td data-label="Description">Transfer data from a URL</td><td data-label="Example"><code>curl -I https://example.com</code></td></tr>
+          <tr data-category="net"><td data-label="Command"><code>ss</code></td><td data-label="Syntax"><code>ss [options]</code></td><td data-label="Description">Show sockets and listening ports</td><td data-label="Example"><code>ss -tuln</code></td></tr>
+          <tr data-category="proc"><td data-label="Command"><code>ps</code></td><td data-label="Syntax"><code>ps [options]</code></td><td data-label="Description">List running processes</td><td data-label="Example"><code>ps aux</code></td></tr>
+          <tr data-category="proc"><td data-label="Command"><code>top</code></td><td data-label="Syntax"><code>top</code></td><td data-label="Description">Monitor processes and resource use live</td><td data-label="Example"><code>top</code></td></tr>
+          <tr data-category="proc"><td data-label="Command"><code>kill</code></td><td data-label="Syntax"><code>kill [signal] PID</code></td><td data-label="Description">Send a signal to stop a process</td><td data-label="Example"><code>kill 1234</code></td></tr>
+          <tr data-category="proc"><td data-label="Command"><code>jobs</code></td><td data-label="Syntax"><code>jobs</code></td><td data-label="Description">List background jobs in this shell</td><td data-label="Example"><code>jobs -l</code></td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy;samwelkondoedutechtz. All rights reserved. 2026 LinuxEase.</p>
+      <nav aria-label="Quick links">
+        <a href="commands.html">Commands</a><a href="chmod.html">Chmod</a><a href="quiz.html">Quiz</a><a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

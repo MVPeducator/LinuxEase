@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate octal and symbolic Linux file permissions and copy the chmod command.">
+  <title>Chmod calculator | LinuxEase</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">Linux<span>Ease</span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="chmod.html" aria-current="page">Chmod</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Chmod permission calculator</h1>
+    <p>Tick the permissions each group should have. The results update as you go.</p>
+    <form id="chmod-form" class="perm-grid" autocomplete="off">
+      <fieldset><legend>Owner</legend>
+        <label><input type="checkbox" value="4" data-letter="r" checked> Read (4)</label>
+        <label><input type="checkbox" value="2" data-letter="w" checked> Write (2)</label>
+        <label><input type="checkbox" value="1" data-letter="x" checked> Execute (1)</label>
+      </fieldset>
+      <fieldset><legend>Group</legend>
+        <label><input type="checkbox" value="4" data-letter="r" checked> Read (4)</label>
+        <label><input type="checkbox" value="2" data-letter="w"> Write (2)</label>
+        <label><input type="checkbox" value="1" data-letter="x" checked> Execute (1)</label>
+      </fieldset>
+      <fieldset><legend>Public</legend>
+        <label><input type="checkbox" value="4" data-letter="r" checked> Read (4)</label>
+        <label><input type="checkbox" value="2" data-letter="w"> Write (2)</label>
+        <label><input type="checkbox" value="1" data-letter="x" checked> Execute (1)</label>
+      </fieldset>
+    </form>
+    <section class="output" aria-live="polite">
+      <h2>Numeric (octal)</h2>
+      <output id="octal">755</output>
+      <h2>Symbolic</h2>
+      <output id="symbolic">-rwxr-xr-x</output>
+      <h2>Terminal command</h2>
+      <pre class="terminal"><code id="command">chmod 755 filename</code></pre>
+      <p><button type="button" class="btn" id="copy">Copy command</button> <span id="copy-status"></span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy;samwelkondoedutechtz. All rights reserved. 2026 LinuxEase.</p>
+      <nav aria-label="Quick links">
+        <a href="commands.html">Commands</a><a href="chmod.html">Chmod</a><a href="quiz.html">Quiz</a><a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

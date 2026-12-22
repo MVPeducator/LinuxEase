@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a Linux command or send feedback about LinuxEase.">
+  <title>Command requests and feedback | LinuxEase</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">Linux<span>Ease</span></a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="chmod.html">Chmod</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Command requests and feedback</h1>
+    <section>
+      <h2>Before you send</h2>
+      <ul>
+        <li>Check the <a href="commands.html">command reference</a> in case it is already listed.</li>
+        <li>For a request, name the command and what you want to do with it.</li>
+        <li>For a problem, say which page and device you used.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Send a message</h2>
+      <p>This is a demonstration form: it checks your entries but does not send or store them.</p>
+      <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="type">Type of message</label>
+        <select id="type" name="type" aria-describedby="type-error"><option value="">Choose one</option><option>Command request</option><option>Feedback</option></select>
+        <p class="error" id="type-error"></p>
+      </div>
+      <div class="field">
+        <label for="message">Message (at least 20 characters)</label>
+        <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+        <p class="error" id="message-error"></p>
+      </div>
+      <button type="submit" class="btn">Send message</button>
+      </form>
+      <p id="form-success" class="success" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy;samwelkondoedutechtz. All rights reserved. 2026 LinuxEase.</p>
+      <nav aria-label="Quick links">
+        <a href="commands.html">Commands</a><a href="chmod.html">Chmod</a><a href="quiz.html">Quiz</a><a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
